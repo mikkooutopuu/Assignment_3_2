@@ -1,0 +1,982 @@
+Handling Events
+The user interface is meant to be a mediator between the user and the application logic. Users expect certain actions to be happened when they interact with the user interface components. Thus, we need to make views capable of reacting to user actions. We can do this by adding event listeners to views. We can define event listeners for views in two ways:
+
+by defining an event listener in the GUI XML file, like in the following where we inform that whenever we define showHide() method as an event handler for btn_reset button. This means that whenever the  btn_reset button is clicked, the showHide() method will be called.
+<Button
+android:id="@+id/btn_reset"
+android:layout_width="124dp"
+android:layout_height="wrap_content"
+android:text="@string/btn_reset_txt"
+android:layout_below="@+id/et_comment"
+android:layout_alignLeft="@+id/et_comment"
+android:onClick="showHide"
+/>
+
+We then we can define the showHide() method in the class representing the GUI in the following way:
+
+public void showHide(View view){
+  
+  Button sendButton = findViewById(R.id.btn_send);
+  if (sendButton.isShown())
+     sendButton.setVisibility(View.INVISIBLE);
+  else
+   sendButton.setVisibility(View.VISIBLE);
+  EditText commentEditText = findViewById(R.id.et_comment);
+  commentEditText.setText("");
+ }
+
+2. by defining an event listener in the code. For example, if we want to make a button react to click events, we first create a Button object in the application and then add a click listener to it by calling the setOnClickListener() method on the button object and passing the name of the OnClickListener object to the method. The OnClickListener object can be anonymous or have a name. In our OnClickListener class we must override onClick() method in which we specify the actions which should occur when the button is clicked.
+
+If we want to access a view defined in an XML file located under res/layout/ folder of the Android application project, we use findViewById() method, which returns a View object. For example, if we want to create a Button object with the attributes defined in the application’s user interface we can precede in the following way:
+
+//Here we define a Button object, which represents the button
+//with btn_send id in the XML file.
+Button sendButton = findViewById(R.id.btn_send);
+
+If we now want the sendButton to react to user clicks, we enable it with a click listener in the following way:
+
+//Here we add a click listener to the button.
+sendButton.setOnClickListener(myButtonListener);
+
+Where myButtonListener is an object of OnClickListener class, which should also be defined, like in the following way:
+
+
+private OnClickListener myButtonListener = new OnClickListener() {
+@Override
+public void onClick(View v) {
+
+//Here we access the button object.
+Button button = (Button) v;
+
+//Here we define an array of integer numbers initialized with numbers equivalent
+//to some known colors
+int[] colors = new int[]{Color.CYAN, Color.BLUE, Color.GREEN, Color.MAGENTA};
+//Here we create a Random object
+Random random=new Random();
+//Here we select randomly a location of colors array and set the
+//background color of the button with it.
+button.setBackgroundColor(colors[random.nextInt(colors.length)]);
+}
+};
+
+The event listener can also be anonymous so that it is not a predefined object. For example, in the following we define a focus listener for the edit text anonymously.
+
+Button resetButton = (Button) findViewById(R.id.btn_reset);
+
+resetButton.setOnClickListener(new OnClickListener() {
+
+@Override
+public void onClick(View v) {
+Button sendButton = (Button) findViewById(id.btn_send);
+
+if(sendButton.isShown())
+sendButton.setVisibility(View.INVISIBLE);
+else
+sendButton.setVisibility(View.VISIBLE);
+
+}
+});
+
+
+We can test the above procedures with the following example. In the example we modify the contents of main_activity.xml and strings.xml files and MainActiviy.java files with given contents.
+
+Example 4-1
+This is the content of activity_main.xml file:
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ffffff"
+    android:tag="yellow">
+    <TextView
+        android:id="@+id/tw_comment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tw_comment"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <EditText
+        android:id="@+id/et_comment"
+        android:layout_width="0dp"
+        android:layout_height="170dp"
+        android:textSize="16sp"
+        android:inputType="text"
+        android:layout_marginTop="8dp"
+        app:layout_constraintStart_toStartOf="@id/tw_comment"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tw_comment">
+        <requestFocus />
+    </EditText>
+    <Button
+        android:id="@+id/btn_send"
+        android:layout_width="125dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_send_txt"
+        android:tag="red"
+        android:layout_marginTop="8dp"
+        app:layout_constraintEnd_toEndOf="@id/et_comment"
+        app:layout_constraintTop_toBottomOf="@id/et_comment" />
+    <Button
+        android:id="@+id/btn_reset"
+        android:layout_width="124dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_reset_txt"
+        android:layout_marginTop="8dp"
+        android:onClick="showHide"
+        app:layout_constraintStart_toStartOf="@id/et_comment"
+        app:layout_constraintTop_toBottomOf="@id/et_comment" />
+    <!-- Horizontal separator line -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@android:color/holo_blue_light"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btn_reset"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <TextView
+        android:id="@+id/summary_tw"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/btn_reset"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <Button
+        android:id="@+id/btn_go"
+        android:layout_width="124dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_go_txt"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/summary_tw"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+-----------------
+
+This is the content of strings.xml file:
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Example_41</string>
+        <string name="action_settings">Settings</string>
+        <string name="tw_comment">Comment</string>
+        <string name="btn_send_txt">Send</string>
+        <string name="btn_reset_txt">Reset</string>
+        <string name="empty_edit_txt">The text field is empty!</string>
+        <string name="btn_resend_txt">Re-Send</string>
+        <string name="btn_go_txt">Go</string>
+    </resources>
+
+-------------------------
+This is the content of MainActivity.java file:
+
+package mg.examples.example_41;
+import android.content.pm.ActivityInfo;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.Random;
+public class MainActivity extends AppCompatActivity {
+    EditText commentEditText;
+    TextView summaryTextView;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+//Here we remove the app title
+//getSupportActionBar().setTitle("");
+        super.onCreate(savedInstanceState);
+//Here we would request portrait device orientation
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        setContentView(R.layout.activity_main);
+        commentEditText =findViewById(R.id.et_comment);
+//Here we add TextChangedListener to the commentEditText
+        commentEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {}
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                commentEditText.setBackgroundColor(getResources().getColor(android.R.color.transparent, getApplicationContext().getTheme()));
+            }
+            @Override
+            public void afterTextChanged(Editable editable) {}
+        });
+        summaryTextView = findViewById(R.id.summary_tw);
+        Button sendButton = findViewById(R.id.btn_send);
+        sendButton.setOnClickListener(btnClickListener);
+        Button goButton = findViewById(R.id.btn_go);
+        goButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+//Here we access the button object.
+                Button button = (Button) v;
+//Here we define an array of integer numbers initialized with numbers equivalent
+//to some known colors
+                int[] colors = new int[]{Color.CYAN, Color.BLUE, Color.GREEN, Color.MAGENTA};
+//Here we create a Random object
+                Random random = new Random();
+//Here we select randomly a location of colors array and set the
+//background color of the button with it.
+                button.setBackgroundColor(colors[random.nextInt(colors.length)]);
+            }
+        });
+    }
+    //We could define the event handler for btn_reset also in the
+//following way.
+/*Button resetButton = findViewById(R.id.btn_reset);
+resetButton.setOnClickListener(new OnClickListener() {
+@Override
+public void onClick(View v) {
+Button sendButton = (Button) findViewById(R.id.btn_send);
+if (sendButton.isShown())
+sendButton.setVisibility(View.INVISIBLE);
+else
+sendButton.setVisibility(View.VISIBLE);
+EditText commentEditText =  findViewById(R.id.et_comment);
+commentEditText.setText("");
+}
+});*/
+    //This is the event handler for btn_reset as we have mentioned it
+//in the activity_main.xml file.
+    public void showHide(View view) {
+        Button sendButton =  findViewById(R.id.btn_send);
+        if (sendButton.isShown())
+            sendButton.setVisibility(View.INVISIBLE);
+        else
+            sendButton.setVisibility(View.VISIBLE);
+        EditText commentEditText =  findViewById(R.id.et_comment);
+        commentEditText.setText("");
+    }
+    private View.OnClickListener btnClickListener = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            Button sendButton = (Button) v;
+            if (sendButton.getText().equals(
+                    getResources().getString(R.string.btn_send_txt)))
+                sendButton.setText(R.string.btn_resend_txt);
+            else
+                sendButton.setText(R.string.btn_send_txt);
+            if (commentEditText.getText().length() == 0) {
+//Here we change the background color of commentEditText
+                commentEditText.setBackgroundColor(Color.rgb(255,165,0));
+                summaryTextView.setText(getResources().getString(
+                        R.string.empty_edit_txt));
+            } else {
+                if (summaryTextView
+                        .getText()
+                        .toString()
+                        .indexOf(
+                                getResources().getString(
+                                        R.string.empty_edit_txt)) == 0) {
+                    summaryTextView.setText("");
+                    summaryTextView.append(commentEditText.getText());
+                } else
+                    summaryTextView.append(commentEditText.getText());
+            }
+        }
+    };
+}
+
+------------
+
+If there is any problem with duplicated META-INF/LICENSE.md and META-INF/NOTICE.md files, we can add the following lines to build.gradle.kts (Module:app) and rebuild the app again:
+
+    
+android {
+    // Other configurations like compileSdkVersion, defaultConfig, etc.
+    packaging {
+        resources {
+            excludes += "META-INF/LICENSE.md" // Exclude the duplicate file
+            excludes += "META-INF/NOTICE.md" // Exclude the duplicate file
+        }
+    }
+    // Project buildTypes or other configurations
+}
+
+Events related to multiple views like buttons can be handled together with one event listener. In the following we handle the click events of three different buttons together with one listener.
+
+Example 4-2
+This is the content of activity_main.xml file:
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+    <TextView
+        android:id="@+id/tw_comment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tw_comment"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <EditText
+        android:id="@+id/et_comment"
+        android:layout_width="0dp"
+        android:layout_height="170dp"
+        android:textSize="16sp"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/tw_comment"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5" />
+    <Button
+        android:id="@+id/btn_send"
+        android:layout_width="125dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_send_txt"
+        android:tag="red"
+        android:background="@android:color/holo_red_light"
+        app:layout_constraintTop_toBottomOf="@id/et_comment"
+        app:layout_constraintEnd_toEndOf="@id/et_comment" />
+    <Button
+        android:id="@+id/btn_reset"
+        android:layout_width="124dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_reset_txt"
+        app:layout_constraintTop_toBottomOf="@id/et_comment"
+        app:layout_constraintStart_toStartOf="@id/et_comment" />
+    <TextView
+        android:id="@+id/summary_tw"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/btn_reset"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+-------------
+
+This is the content of string.xml file:
+
+<resources>
+    <string name="app_name">Example_42</string>
+    <string name="action_settings">Settings</string>
+    <string name="tw_comment">Comment</string>
+    <string name="btn_send_txt">Send</string>
+    <string name="btn_reset_txt">Reset</string>
+    <string name="btn_resend_txt">Re-Send</string>
+    <string name="empty_edit_txt">The text field is empty!</string>
+</resources>
+
+This is the content of MainActiviy.java file:
+
+package mg.vamk.example_42;
+import androidx.appcompat.app.AppCompatActivity;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+public class MainActivity extends AppCompatActivity {
+    Button sendButton=null;
+    Button resetButton=null;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        sendButton =  findViewById(R.id.btn_send);
+        sendButton.setOnClickListener(btnClickListener);
+       resetButton =  findViewById(R.id.btn_reset);
+       resetButton.setOnClickListener(btnClickListener);
+    }
+    private View.OnClickListener btnClickListener = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            Button clickedButton = (Button) v;
+            if(clickedButton.equals(sendButton)) {
+                if(clickedButton.getText().equals(getResources().getString(R.string.btn_send_txt)))
+                    clickedButton.setText(R.string.btn_resend_txt);
+                else
+                    clickedButton.setText(R.string.btn_send_txt);
+            } else {
+                if(clickedButton.getTextColors().getDefaultColor()== Color.RED)
+                    clickedButton.setTextColor(Color.BLUE);
+                else
+                    clickedButton.setTextColor(Color.RED);
+            }
+        }
+    };
+}
+
+ 
+
+Handling Key Events
+Users can interact with the user interface at two levels;
+
+view level.
+activity level
+At the view level we can handle key events by using a KeyListener object. The following example shows how we can add a key listener to an edit text so that each time Enter key is pressed, the content of the edit text box is appended to the same text view:
+
+In the following example we put everything together and make a working application.
+
+    EditText commentEditText = findViewById(R.id.et_comment);
+     //EditText commentEditText =  getView().findViewById(R.id.et_comment);
+    commentEditText.setOnKeyListener(new OnKeyListener() {
+    @Override
+    public boolean onKey(View v, int keyCode, KeyEvent event) {
+    if(keyCode==KeyEvent.KEYCODE_ENTER) {
+    TextView summaryTextView = findViewById(R.id.summary_tw);
+    EditText commentEditText =  findViewById(R.id.et_comment);
+    summaryTextView.append(commentEditText.getText());
+    }
+    return false;
+    }
+    });
+
+Example 4-3
+This is the content of activity_main.xml file:
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/tw_comment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tw_comment"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp" />
+
+    <EditText
+        android:id="@+id/et_comment"
+        android:layout_width="0dp"
+        android:layout_height="170dp"
+        android:textSize="16sp"
+        android:inputType="text"
+        app:layout_constraintStart_toStartOf="@id/tw_comment"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tw_comment"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp">
+        <requestFocus />
+    </EditText>
+
+    <Button
+        android:id="@+id/btn_send"
+        android:layout_width="125dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_send"
+        android:tag="red"
+        app:layout_constraintTop_toBottomOf="@id/et_comment"
+        app:layout_constraintEnd_toEndOf="@id/et_comment"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btn_reset"
+        android:layout_width="124dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_reset"
+        app:layout_constraintTop_toBottomOf="@id/et_comment"
+        app:layout_constraintStart_toStartOf="@id/et_comment"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/summary_tw"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/btn_reset"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+This is the content of strings.xml file:
+
+   <resources>
+    <string name="app_name">Example_43</string>
+    <string name="action_settings">Settings</string>
+    <string name="tw_comment">Comment</string>
+    <string name="btn_send">Send</string>
+    <string name="btn_reset">Reset</string>
+</resources>
+
+
+The following is the content of MainActivity.java fie:
+ 
+
+package mg.android.example_43;
+import androidx.appcompat.app.AppCompatActivity;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+//Here we define commentEditText object
+        EditText commentEditText = findViewById(R.id.et_comment);
+//Here we define key listener for commentEditText
+        commentEditText.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public boolean onKey(View v, int keyCode, KeyEvent event) {
+//Here we create  TextView object
+                TextView summaryTextView =  findViewById(R.id.summary_tw);
+                
+                if(keyCode==KeyEvent.KEYCODE_ENTER) {
+//Here we append text to the label
+                    summaryTextView.append(commentEditText.getText());
+                    commentEditText.setText("");
+                    summaryTextView.setBackgroundColor(Color.RED);
+                }
+                return false;
+            }
+        });
+    }
+}
+ 
+Handling Activity Level User Interface Notification
+At the activity level the Activity class exposes methods that can be overridden. Some common methods, which can be overridden in the activities, are the following:
+
+onKeyDown: Called when a key was pressed and not handled by any views contained in the activity.
+onKeyUp: Called when a key was released and not handled by any views contained in the activity.
+onMenuItemSelected: Called when a panel’s menu item has been selected by the user.
+onMenuOpened: Called when a panel’s menu is opened by the user.
+The following example demonstrates how these methods can be overridden and events at the activity level be handled.
+
+Example 4-4
+This is the content of activity_main.xml file:
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+    <TextView
+       android:id="@+id/status_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+This is the content of strings.xml file:
+
+<resources>
+    <string name="app_name">Example 4_4</string>
+    <string name="action_settings">Settings</string>
+    <string name="instruction_text">Press any key!</string>
+    <string name="key_volume_mute_txt">Volume Mute Pressed!</string>
+    <string name="key_volume_up_txt">Volume Up Pressed!</string>
+    <string name="key_volume_down_txt">Volume Down Pressed!</string>
+    <string name="key_down_txt">Volume Down Pressed!</string>
+    <string name="key_up_txt">Key Up Pressed!</string>
+    <string name="key_right_txt">Key Right Pressed!</string>
+    <string name="key_left_txt">Key Left Pressed!</string>
+    <string name="key_center_txt">Key Center Pressed!</string>
+    <string name="back_pressed_txt">Back button intercepted!</string>
+    <string name="key_home_txt">Key Home Pressed!</string>
+</resources>
+
+-----------
+
+This is the content of MainActivity.java file:
+
+package mg.mobile.app.dev.example_44;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AppCompatActivity;
+import java.lang.reflect.Method;
+public class MainActivity extends AppCompatActivity {
+    TextView statusText;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        statusText = findViewById(R.id.status_text);
+        // Here we register a callback for back button events
+        OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // Here we handle the back press event here
+                statusText.setText(getString(R.string.back_pressed_txt));
+                // If we want to allow the system back navigation afterward:
+                //setEnabled(false);
+                //getOnBackPressedDispatcher().onBackPressed();
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, callback);
+    }
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_DPAD_CENTER:
+                statusText.setText(getString(R.string.key_center_txt));
+                break;
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+                statusText.setText(getString(R.string.key_left_txt));
+                break;
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                statusText.setText(getString(R.string.key_right_txt));
+                break;
+            case KeyEvent.KEYCODE_DPAD_UP:
+                statusText.setText(getString(R.string.key_up_txt));
+                break;
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                statusText.setText(getString(R.string.key_down_txt));
+                break;
+            case KeyEvent.KEYCODE_VOLUME_DOWN:
+                statusText.setText(getString(R.string.key_volume_down_txt));
+                break;
+            case KeyEvent.KEYCODE_VOLUME_UP:
+                statusText.setText(getString(R.string.key_volume_up_txt));
+                break;
+            case KeyEvent.KEYCODE_VOLUME_MUTE:
+                statusText.setText(getString(R.string.key_volume_mute_txt));
+                break;
+            default:
+                break;
+        }
+        // Here we make sure that the system continues event handling
+        return false;
+    }
+}
+
+The following example shows how we can create an Android application, which displays  two menus and their sub-menus and allows accessing them.
+
+Example 4-5
+This is the content of layout/activity_main.xml file:
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+    <EditText
+        android:id="@+id/editText"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="top"
+        android:inputType="textMultiLine"
+        android:scrollbars="vertical"
+        android:layout_marginVertical="100dp"
+        />
+</LinearLayout>
+
+This is the content of menu/main_menu.xml file:
+
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="File">
+        <menu>
+            <item android:id="@+id/menu_open" android:title="@string/open" />
+            <item android:id="@+id/menu_save" android:title="@string/save" />
+            <item android:id="@+id/menu_save_as" android:title="@string/save_as" />
+            <item android:id="@+id/menu_exit" android:title="@string/exit" />
+        </menu>
+    </item>
+    <item android:title="Edit">
+        <menu>
+            <item android:id="@+id/menu_copy" android:title="@string/copy" />
+            <item android:id="@+id/menu_cut" android:title="@string/cut" />
+            <item android:id="@+id/menu_paste" android:title="@string/paste" />
+        </menu>
+    </item>
+</menu>
+
+This is the content of strings.xml file:
+
+<resources>
+    <string name="app_name">Example_44_2</string>
+    <string name="type_something_here">Type something here</string>
+    <string name="save_clicked">Save clicked</string>
+    <string name="save_as_clicked">Save As clicked</string>
+    <string name="copied">Copied</string>
+    <string name="cut">Cut</string>
+    <string name="pasted">Pasted</string>
+    <string name="open_clicked">Open clicked</string>
+    <string name="open">Open</string>
+    <string name="save">Save</string>
+    <string name="save_as">Save As...</string>
+    <string name="exit">Exit</string>
+    <string name="copy">Copy</string>
+    <string name="paste">Paste</string>
+</resources>
+
+This is the content of themes/themes.xml file:
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.Example_45" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+    </style>
+</resources>
+
+This is the content of MainActivity.java file:
+
+package mg.mobile.app.dev.example_45;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+    private EditText editText;
+    private ClipboardManager clipboard;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        editText = findViewById(R.id.editText);
+        //In the following we disable the OS selection menu
+        editText.setCustomSelectionActionModeCallback(new ActionMode.Callback() {
+            @Override
+            public boolean onCreateActionMode(ActionMode mode, Menu menu) {
+                // Removes all system items: Cut, Copy, Paste
+                menu.clear();
+                return false;
+            }
+            @Override
+            public boolean onPrepareActionMode(ActionMode mode, Menu menu) { return false; }
+            @Override
+            public boolean onActionItemClicked(ActionMode mode, MenuItem item) { return false; }
+            @Override
+            public void onDestroyActionMode(ActionMode mode) { }
+        });
+        clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+    }
+    //Here we inflate the menu by creating Java object of the menu
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.menu_open) {
+            showText(getString(R.string.open_clicked));
+            return true;
+        } else if (id == R.id.menu_save) {
+            showText(getString(R.string.save_clicked));
+            return true;
+        } else if (id == R.id.menu_save_as) {
+            showText(getString(R.string.save_as_clicked));
+            return true;
+        } else if (id == R.id.menu_exit) {
+            finish();
+            return true;
+        } else if (id == R.id.menu_copy) {
+            copySelectedText();
+            return true;
+        } else if (id == R.id.menu_cut) {
+            cutSelectedText();
+            return true;
+        } else if (id == R.id.menu_paste) {
+            pasteText();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+    // In the following we implement Edit actions
+    private void copySelectedText() {
+        int start = editText.getSelectionStart();
+        int end = editText.getSelectionEnd();
+        if (start != end) {
+            String selected = editText.getText().toString().substring(start, end);
+            clipboard.setPrimaryClip(ClipData.newPlainText("text", selected));
+            showText(getString(R.string.copied));
+        }
+    }
+    private void cutSelectedText() {
+        int start = editText.getSelectionStart();
+        int end = editText.getSelectionEnd();
+        if (start != end) {
+            String text = editText.getText().toString();
+            String selected = text.substring(start, end);
+            clipboard.setPrimaryClip(ClipData.newPlainText("text", selected));
+            editText.setText(text.substring(0, start) + text.substring(end));
+            editText.setSelection(start);
+            showText(getString(R.string.cut));
+        }
+    }
+    private void pasteText() {
+        if (clipboard.hasPrimaryClip()) {
+            ClipData clip = clipboard.getPrimaryClip();
+            if (clip != null && clip.getItemCount() > 0) {
+                String pasteText = clip.getItemAt(0).getText().toString();
+                int cursor = editText.getSelectionStart();
+                editText.getText().insert(cursor, pasteText);
+                showText(getString(R.string.pasted));
+            }
+        }
+    }
+    private void showText(String text){
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+    }
+}
+
+Creating User Interface Dynamically
+The application user interface can also be created programmatically during runtime. In order to do this we write necessary code in the source code file and call it when necessary. The following program shows how the user interface and its relevant event handlers can be created. In order to test the program we create an Android application project and replace the content of its MainActivity.java file with the content in the example.
+
+If we want to set id for a view we first define valid ids in res/values/ids.xml file, which can have the following content: 
+
+<resources>
+<item name="login_button" type="id"/>
+<item name="continue_button" type="id"/>
+</resources>
+
+Then we can define id in the code in the following way:
+
+Button loginButton=new Button(this);
+
+loginButton.setId(R.id.login_button);
+
+
+Example 4-6
+package mg.vamk.example_46;
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.InputType;
+import android.text.method.PasswordTransformationMethod;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.view.View.OnTouchListener;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.LinearLayout.LayoutParams;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+public class MainActivity extends AppCompatActivity {
+EditText userNametEditText = null;
+EditText passwordEditText = null;
+TextView summaryTextView = null;
+LayoutParams viewLayoutParams = null;
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+super.onCreate(savedInstanceState);
+// Here we define parameters for views
+viewLayoutParams = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+viewLayoutParams.leftMargin = 40;
+viewLayoutParams.rightMargin = 40;
+viewLayoutParams.topMargin = 10;
+viewLayoutParams.bottomMargin = 10;
+// Here we create the layout
+LinearLayout linearLayout = new LinearLayout(this);
+linearLayout.setOrientation(LinearLayout.VERTICAL);
+// Here we define a text view
+TextView userNameTextView = new TextView(this);
+userNameTextView.setText(R.string.user_name_txt);
+userNameTextView.setLayoutParams(viewLayoutParams);
+linearLayout.addView(userNameTextView);
+// Here we define the edit text
+userNametEditText = new EditText(this);
+userNametEditText.setLayoutParams(viewLayoutParams);
+userNametEditText.setOnTouchListener(new OnTouchListener() {
+@Override
+public boolean onTouch(View v, MotionEvent event) {
+summaryTextView.setText("");
+EditText editText = (EditText) v;
+if(editText!=null)
+editText.setBackgroundColor(Color.CYAN);
+return false;
+}
+});
+linearLayout.addView(userNametEditText);
+// Here we define a text view
+TextView passwordTextView = new TextView(this);
+passwordTextView.setText(R.string.password_txt);
+passwordTextView.setLayoutParams(viewLayoutParams);
+linearLayout.addView(passwordTextView);
+// Here we define the edit text
+passwordEditText = new EditText(this);
+passwordEditText.setLayoutParams(viewLayoutParams);
+passwordEditText.setTransformationMethod(PasswordTransformationMethod.getInstance());
+// Here we hide the content of the password field
+passwordEditText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+passwordEditText.setOnTouchListener(new OnTouchListener() {
+@Override
+public boolean onTouch(View v, MotionEvent event) {
+summaryTextView.setText("");
+EditText editText = (EditText) v;
+if(editText!=null)
+editText.setBackgroundColor(Color.rgb(150, 120, 200));
+return false;
+}
+});
+linearLayout.addView(passwordEditText);
+Button loginButton = new Button(this);
+loginButton.setText(R.string.login_txt);
+loginButton.setLayoutParams(viewLayoutParams);
+loginButton.setOnClickListener(buttonClickListener);
+linearLayout.addView(loginButton);
+// Here we define a text view
+summaryTextView = new TextView(this);
+summaryTextView.setLayoutParams(viewLayoutParams);
+linearLayout.addView(summaryTextView);
+LinearLayout.LayoutParams linearLayoutParams = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,
+LayoutParams.WRAP_CONTENT);
+this.addContentView(linearLayout, linearLayoutParams);
+}
+private OnClickListener buttonClickListener = new OnClickListener() {
+@Override
+public void onClick(View v) {
+boolean feedback = false;
+if (userNametEditText.getText().length() == 0) {
+userNametEditText.setBackgroundColor(Color.rgb(254, 150, 150));
+feedback = true;
+}
+if (passwordEditText.getText().length() == 0) {
+passwordEditText.setBackgroundColor(Color.rgb(254, 150, 150));
+feedback = true;
+}
+if (feedback)
+Toast.makeText(getBaseContext(), R.string.missing_data_error_txt, Toast.LENGTH_SHORT).show();
+else
+summaryTextView
+.setText(userNametEditText.getText().toString() + "\n" + passwordEditText.getText().toString());
+}
+};
+}
+
+---------------
+
+This is the content of strings.xml fie:
+
+<resources>
+    <string name="app_name">Example_45</string>
+    <string name="user_name_txt">"User name</string>
+    <string name="password_txt">Password</string>
+    <string name="login_txt">Login</string>
+    <string name="missing_data_error_txt">Missing data!</string>
+</resources>

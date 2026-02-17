@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Assignment_3_2</string>
+    <string name="btn_clear_txt">C</string>
+    <string name="btn_plus_minus_txt">+/-</string>
+    <string name="btn_percent_txt">%</string>
+    <string name="btn_divide_txt">÷</string>
+    <string name="btn_7_txt">7</string>
+    <string name="btn_8_txt">8</string>
+    <string name="btn_9_txt">9</string>
+    <string name="btn_multiply_txt">×</string>
+    <string name="btn_4_txt">4</string>
+    <string name="btn_5_txt">5</string>
+    <string name="btn_6_txt">6</string>
+    <string name="btn_minus_txt">-</string>
+    <string name="btn_1_txt">1</string>
+    <string name="btn_2_txt">2</string>
+    <string name="btn_3_txt">3</string>
+    <string name="btn_plus_txt">+</string>
+    <string name="btn_0_txt">0</string>
+    <string name="btn_dot_txt">.</string>
+    <string name="btn_equals_txt">=</string>
+    <string name="error_txt">Error</string>
+</resources>
